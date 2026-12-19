@@ -1,0 +1,1132 @@
+Q1. 	class is a template to create objects.
+	object is instance of a class
+	Example:
+	Car is class
+	BMW , Nissan are objects from Car class
+------------------------------------------------------------	
+Q2.	Create opject in heap memory
+	c refernce of object stored in stack memory
+------------------------------------------------------------	
+Q3.	package main;
+
+	class Students {
+	    public String name;
+	    public int age;
+	    public double grade;
+
+	    public Students(String name, int age, double grade) {
+		this.name = name;
+		this.age = age;
+		this.grade = grade;
+	    }
+
+	    public void display() {
+		System.out.println("Name: " + name + " , " + "Age: " + age + " , " + "Grade: " + grade);
+	    }
+
+	}
+
+	public class Main {
+	    public static void main(String[] args) {
+		Students students = new Students("amir", 47, 3.4);
+		Students students1 = new Students("ahmed", 23, 3.1);
+
+		students.display();
+		students1.display();
+	    }
+	}
+------------------------------------------------------------	
+Q4.	2	1  // because counter is not static
+------------------------------------------------------------
+Q5. 	2	// c1 = c2 
+------------------------------------------------------------
+Q6.	error
+------------------------------------------------------------
+07.	0 false null 0.0  // dfault value
+------------------------------------------------------------
+Q8.	new keyword
+------------------------------------------------------------
+Q9.	1	2	3	3  // static save value from all but instance varaible for each onject diffrent
+------------------------------------------------------------
+Q10.	Modifier	Same class	Same package	Subclass (other pkg)	Everywhere
+	private		Yes		No		No			No
+	default		Yes		Yes		No			No
+	protected	Yes		Yes		Yes			No
+	public		Yes		Yes		Yes			Yes
+------------------------------------------------------------	
+Q11. 	top level calss : public - default نقدر نستخدمها في نفس الباكدج ****
+	nested class : all عن طريق الوراثة او استخدام مباشر
+------------------------------------------------------------	
+Q12.	class Account {
+	 private double balance = 100;
+	 
+	 public double getBalance(){
+	 	return balance;
+	 }
+	}
+	public class Main {
+	 public static void main(String[] args) {
+	 Account a = new Account();
+	 System.out.println(a.balance); // ERROR
+	 }
+	}
+------------------------------------------------------------	
+Q13.	line 1 compile because protected can access in another package
+	line 2 not compile because default 
+	line 3 compile because of inhiertance
+	line 4 compile because of this call from same class
+------------------------------------------------------------	
+Q14.	Default can access in same package but in other package can not with or without inheritance
+	Protected can access in same package but in other package can access only with inhertiance
+------------------------------------------------------------	
+Q15.	can not override because it's private
+	output : P
+------------------------------------------------------------	
+Q16.	مكنتش فاهع فكرm  Singleton idea فاستعملت chatGPT بس الكود اما  اللي كتبته
+	package main;
+
+	class Logger {
+
+	    private static Logger instance = new Logger();
+
+	    private Logger() {
+	    }
+
+	    public static Logger getInstance() {
+		return instance;
+	    }
+
+	}
+
+	public class Main {
+	    public static void main(String[] args) {
+
+	    }
+	}
+------------------------------------------------------------	
+Q17.	constructor by default included in class and the way to create object
+	rules:
+	1. same class name
+	2. without return or void
+	3. it can overloading but no overriding
+	4. it's created by default with class
+	5. automatic call when create class
+	
+	differnce:
+	1. constructor automatic call but method need to call
+	2. constractor same class name but method take any name
+	3. constructor did not have void or return but method have
+	4. methods can overloading and overriding but constructor only overloading
+------------------------------------------------------------	
+Q18.	default constructor created when create class without parameters and empty body
+	compiler add if i did not create constructor
+	default constructor contain same class name, without parameters, empty body
+------------------------------------------------------------	
+Q19.	class Person {
+	 String name;
+	 Person(String name) { 
+	 }
+	 
+	 Person(){
+	 }
+	}
+	public class Main {
+	 public static void main(String[] args) {
+	 Person p = new Person("Amir"); 
+	 }
+	}
+------------------------------------------------------------	
+Q20.	ctor
+	method
+------------------------------------------------------------	
+Q21.	This(...) ما اخدنهاش وشوفت شرحها
+	package main;
+
+	class Book {
+	    public String title;
+	    public String author;
+	    public double price;
+
+	    Book(){
+		this("empty", "empty", 0.0);
+	    }
+
+	    Book(String title){
+		this(title, "empty" , 0.0);
+	    }
+
+	    Book(String title, String author, double price){
+		this.title = title;
+		this.author = author;
+		this.price = price;
+	    }
+
+
+	}
+
+	public class Main {
+	    public static void main(String[] args) {
+
+	    }
+	}
+------------------------------------------------------------	
+Q22.	B
+	A
+	// this(...) من الشرح انه بينفذ الكونستركتور التاني الاول وبعد كده بينفذ الكونستركتور الاصلي اللي من خلاله تم استدعاء التاني
+------------------------------------------------------------	
+Q23.	Constructor can private and overloaded with diffrent parameters 
+------------------------------------------------------------
+@24.	Static
+	instance
+	constructor
+
+	instance
+	constructor
+------------------------------------------------------------
+@25.	package main;
+
+	class Students {
+	    public String name;
+	    public int age;
+
+	    public Students(String name, int age) {
+		this.name = name;
+		this.age = age;
+	    }
+
+	    public Students(Students students) {
+		this.name = students.name;
+		this.age = students.age;
+	    }
+	}
+
+	public class Main {
+	    public static void main(String[] args) {
+
+		Students s1 = new Students("Amir", 47);
+		Students s2 = new Students(s1);
+
+		s2.name = "Ahmed";
+		s2.age = 23;
+
+		System.out.println(s1.name + " " + s1.age);
+		System.out.println(s2.name + " " + s2.age);
+	    }
+	}
+------------------------------------------------------------
+Q26.	new
+------------------------------------------------------------
+Q27.	int
+	lonf
+	object
+------------------------------------------------------------
+Q28.	protect class content from direct access only from methods
+	steps:
+	private variables
+	public getter
+	public setter
+	
+	benefts:
+	data protection
+	validation
+	easy access in class
+------------------------------------------------------------
+Q29.	package main;
+
+	class Employee {
+	    private String name;
+	    private double salary;
+	    private int age;
+
+	    public String getName() {
+		return name;
+	    }
+
+	    public void setName(String name) {
+		this.name = name;
+	    }
+
+	    public double getSalary() {
+		return salary;
+	    }
+
+	    public void setSalary(double salary) {
+		this.salary = salary;
+	    }
+
+	    public int getAge() {
+		return age;
+	    }
+
+	    public void setAge(int age) {
+		this.age = age;
+	    }
+	}
+
+	public class Main {
+	    public static void main(String[] args) {
+
+
+	    }
+	}
+-----------------------------------------------------------
+Q30.	package main;
+
+	class Employee {
+	    private String name;
+	    private double salary;
+	    private int age;
+
+	    public String getName() {
+		return name;
+	    }
+
+	    public void setName(String name) {
+		this.name = name;
+	    }
+
+	    public double getSalary() {
+		return salary;
+	    }
+
+	    public void setSalary(double salary) {
+		if (salary > 0) {
+		    this.salary = salary;
+		} else {
+		    System.out.println("Salary can not less than 0");
+		}
+
+	    }
+
+	    public int getAge() {
+		return age;
+	    }
+
+	    public void setAge(int age) {
+		if (age >= 18 && age <= 60) {
+		    this.age = age;
+		} else {
+		    System.out.println("Invalid age!");
+		}
+	    }
+	}
+
+	public class Main {
+	    public static void main(String[] args) {
+
+
+	    }
+	}
+-------------------------------------------------------------
+Q31.	package main;
+
+	class BankAccount {
+	    private double balance;
+
+	    public double deposit(double amount) {
+		if (amount > 0) {
+		    balance += amount;
+		} else {
+		    System.out.println("Invalid amount!");
+		}
+		return balance;
+	    }
+
+	    public double withdraw(double amount) {
+
+		if (amount > 0 && amount <= balance) {
+		    balance -= amount;
+		} else {
+		    System.out.println("ERROR! amount must be greater than 0 / NO enough money");
+		}
+		return balance;
+	    }
+
+	    public double getBalance() {
+		return balance;
+	    }
+	}
+
+	public class Main {
+	    public static void main(String[] args) {
+
+
+	    }
+	}
+------------------------------------------------------------------
+Q32.	package main;
+
+	final class Money {
+	    private final double amount;
+	    private final String currency;
+
+	    public Money(double amount, String currency) {
+		this.amount = amount;
+		this.currency = currency;
+	    }
+
+	    public Money add(Money money) {
+		return new Money(this.amount + money.amount, this.currency);
+	    }
+
+	    public double getAmount() {
+		return amount;
+	    }
+	}
+
+	public class Main {
+	    public static void main(String[] args) {
+
+		Money a = new Money(100, "EGP");
+		Money b = new Money(50, "EGP");
+
+		Money c = a.add(b);
+
+		System.out.println(c.getAmount());
+	    }
+	}
+----------------------------------------------------------------
+Q33.	Hacked
+	fix:
+	class Team {
+	    private String[] members = {"Ali", "Sara"};
+
+	    String[] getMembers() {
+		return members.clone();
+	    }
+	}
+----------------------------------------------------------------
+Q34.	encapsulation protect data from direct access
+	abstraction type of class that contains methods without body
+---------------------------------------------------------------
+Q35.	true
+--------------------------------------------------------------
+Q36.	inheritance allow other class to inherit fields and methods from parent classby using extends keyword.
+	JAVA support single and multilevel
+	not allow multiple inheritance because of duplicate data
+--------------------------------------------------------------
+Q37.	package main;
+
+	public class Animal {
+	    public void sound() {
+		System.out.println("Animal sound");
+	    }
+	}
+	***************************
+	public class Dog extends Animal {
+	    @Override
+	    public void sound() {
+		System.out.println("Dog sound");
+	    }
+	}
+	****************************
+	public class Cat extends Animal {
+	    @Override
+	    public void sound() {
+		System.out.println("Cat sound");
+	    }
+	}
+	*****************************
+	package main;
+
+	public class Main {
+	    public static void main(String[] args) {
+		Animal[] animals = new Animal[2];
+		animals[0] = new Dog();
+		animals[1] = new Cat();
+
+		for (int i = 0; i < animals.length; i++) {
+		    animals[i].sound();
+		}
+
+	    }
+	}
+-------------------------------------------------------------------
+Q38.	line 2
+	package main;
+
+	public class Main {
+	    public static void main(String[] args) {
+
+		Animal a = new Dog();
+		a.sound();
+		((Dog) a).fetch();
+------------------------------------------------------------------
+Q39.	A
+	B
+------------------------------------------------------------------
+Q40.	subclass inherited fields and methods
+	private members no
+	constructors no
+	static yes
+-------------------------------------------------------------------
+Q41.	metod overloading:
+	1- same method name but diffrent parameters
+	2- in same class
+	3- work in compile time
+	4- not enherite
+	
+	method overriding:
+	1- clled from parent same method name ( @override)
+	2-  between subclass and parent
+	3- work in runtime
+	4- need inherite
+-------------------------------------------------------------------
+Q42.	int
+	double
+	int
+-------------------------------------------------------------------
+Q43.	Error
+	Animal a = new Dog();
+	Dog d = (Dog) a;
+------------------------------------------------------------------
+Q44.	package main;
+
+	public class SportCar extends Car {
+	    @Override
+	    public void info() {
+		super.info();
+		System.out.println("SportCar info....");
+	    }
+	}
+
+	package main;
+
+	public class Car extends Vehicle {
+
+	    @Override
+	    public void info() {
+		super.info();
+		System.out.println("Car info...");
+	    }
+	}
+
+	package main;
+
+	public class Vehicle {
+	    public void info() {
+		System.out.println("Vehicle info...");
+	    }
+	}
+
+	package main;
+
+
+	public class Main {
+	    public static void main(String[] args) {
+
+		SportCar sportCar = new SportCar();
+		sportCar.info();
+	    }
+	}
+
+	output:
+
+	Vehicle info...
+	Car info...
+	SportCar info....
+------------------------------------------------------------------
+Q45.	IS-A = inherit => Car IS-A Vechicle
+	HAS-A = composition => Car HAS-A Engine
+	
+	use IS-A when we need class car inherit from class vehicle using extends
+	use HAS-A when we need class car use object from Engine class
+
+	package main;
+
+	public class Car extends Vehicle {
+	    @Override
+	    public void info() {
+		super.info();
+		System.out.println("Car info....");
+	    }
+
+	    Engine engine = new Engine();
+
+	    public void startCar() {
+		engine.engine();
+	    }
+
+	}
+
+	package main;
+
+	public class Engine {
+	    public void engine() {
+		System.out.println("Has Engine....");
+	    }
+	}
+
+	package main;
+
+	public class Vehicle {
+	    public void info() {
+		System.out.println("Vehicle info....");
+	    }
+	}
+
+
+	package main;
+
+
+	public class Main {
+	    public static void main(String[] args) {
+
+		Car car = new Car();
+		car.info();
+		car.startCar();
+
+	    }
+	}
+
+	output:
+
+	Vehicle info....
+	Car info....
+	Has Engine....
+--------------------------------------------------------------
+Q46.	class name
+	
+	package main;
+
+	public class Student {
+	    public String name;
+	    public int age;
+
+	    Student(String n, int a) {
+		this.name = n;
+		this.age = a;
+	    }
+
+	    @Override
+	    public String toString() {
+		return "Student{" +
+		        "name='" + name + '\'' +
+		        ", age=" + age +
+		        '}';
+	    }
+	}
+
+
+
+	package main;
+
+	public class Main {
+	    public static void main(String[] args) {
+
+		Student s = new Student("Ali", 20);
+		System.out.println(s.toString());
+
+	    }
+	}
+---------------------------------------------------------------
+Q47.	A
+---------------------------------------------------------------
+Q48.	- when parameter name same variable name
+	- call current method in same class
+---------------------------------------------------------------
+Q49.	20
+	10
+----------------------------------------------------------------
+Q50.	output: 0,0
+	fix:
+	this.x = x;
+	this.y = y;
+----------------------------------------------------------------
+Q51.	package main;
+
+	public class Calculator {
+
+	    public int result;
+
+	    public Calculator(int x) {
+		result = x;
+	    }
+
+	    public Calculator add(int number) {
+		result += number;
+		return this;
+	    }
+
+	    public Calculator subtract(int number) {
+		result -= number;
+		return this;
+	    }
+
+	    public Calculator multiply(int number) {
+		result *= number;
+		return this;
+	    }
+
+	    public int getResult() {
+		return result;
+	    }
+
+	}
+
+
+	package main;
+
+	public class Main {
+	    public static void main(String[] args) {
+
+		System.out.println(new Calculator(10).add(5).subtract(3).getResult());
+	    }
+	}
+-----------------------------------------------------------
+Q52.	can not use this with static void because static void belong to class not object
+	public void test();
+-----------------------------------------------------------
+Q53.	first constructor call second constructor and second constructor call first one ....etc
+	
+	package main;
+
+	public class Calculator {
+
+	    Calculator() {
+		
+	    }
+
+	    Calculator(int x) {
+		this();
+	    }
+	}
+-----------------------------------------------------------
+Q54.	- call parent class variables
+	- call parent class methods
+	- call parent class constructor
+----------------------------------------------------------
+Q55.	Child
+	P
+	C show
+	P show
+----------------------------------------------------------
+Q56.	- because of parent constructor with parameters and child class constructor without
+	to fix:
+	- remove parametr from parent class constructor
+	- add super() inside child class
+-----------------------------------------------------------
+Q57.	- no because java requier to be constructor chaining in first statement
+	- both must be in first statement to chainig happen before executing remaing statement
+-----------------------------------------------------------
+Q58.	package main;
+
+	public class Manager extends Employee {
+	    public double bonus;
+
+	    public Manager(String name, double salary, double bonus) {
+		super(name, salary);
+		this.bonus = bonus;
+	    }
+
+	    @Override
+	    public String toString() {
+		return super.toString() + "Bonus= " + bonus;
+	    }
+	}
+	
+	
+	package main;
+
+	public class Employee {
+	    public String name;
+	    public double salary;
+
+	    public Employee(String name, double salary) {
+		this.name = name;
+		this.salary = salary;
+	    }
+
+	    @Override
+	    public String toString() {
+		return "Employee{" +
+		        "name='" + name + '\'' +
+		        ", salary=" + salary +
+		        '}';
+	    }
+	}
+----------------------------------------------------------
+Q59.	C
+----------------------------------------------------------
+Q60.	- create object from C class
+	- C constructor call B constructor from super()
+	- B constructor call A constructor from super()
+	- A class constructor ==> A
+	- B class constructor ==> B
+	- C class constructor ==> C
+----------------------------------------------------------
+Q61.	A
+	B
+	C
+----------------------------------------------------------
+Q62.	A()
+	B()
+	A(int)
+	B(int)
+---------------------------------------------------------
+Q63.	A1
+	A2
+	B2
+	B1
+---------------------------------------------------------
+Q64.	P static
+	C static
+	P instance
+	P ctor
+	C instance
+	C ctor
+--------------------------------------------------------
+Q65.	0
+	first call constructor from parent class
+	call method show() and overriding call method show() from child class
+	x = 0
+--------------------------------------------------------
+Q66.	yes abstract class have constructor 
+	need this because suclass can extends abstract class and can call constructor
+--------------------------------------------------------
+Q67.	No
+	only child class can inherit fields and methods from parent class
+--------------------------------------------------------
+Q68.	package main;
+
+	public class ElectricCar extends Car {
+	    public double batteryKWH;
+
+	    public ElectricCar(String brand, int year, int doors, double batteryKWH) {
+		super(brand, year, doors);
+		this.batteryKWH = batteryKWH;
+	    }
+
+	    @Override
+	    public String toString() {
+		return "ElectricCar{" +
+		        "batteryKWH=" + batteryKWH +
+		        ", doors=" + doors +
+		        ", brand='" + brand + '\'' +
+		        ", year=" + year +
+		        '}';
+	    }
+	}
+
+	package main;
+
+	public class Car extends Vehicle {
+	    public int doors;
+
+	    public Car(String brand, int year, int doors) {
+		super(brand, year);
+		this.doors = doors;
+	    }
+	}
+
+	package main;
+
+	public class Vehicle {
+	    public String brand;
+	    public int year;
+
+	    public Vehicle(String brand, int year) {
+		this.brand = brand;
+		this.year = year;
+	    }
+	}
+	
+	package main;
+
+	public class Main {
+	    public static void main(String[] args) {
+
+		System.out.println(new ElectricCar("Tesla", 2026, 4, 11.1));
+
+	    }
+	}
+	
+	output:
+	ElectricCar{batteryKWH=11.1, doors=4, brand='Tesla', year=2026}
+------------------------------------------------------------------------------
+Q69.	package main;
+
+	public class DVD extends Item {
+	    public double duration;
+
+	    public DVD(String title, int id, double duration) {
+		super(title, id);
+		this.duration = duration;
+	    }
+
+	    @Override
+	    public String toString() {
+		return super.toString() + " ,Duration: " + duration + '}';
+	    }
+	}
+
+	package main;
+
+	public class Book extends Item {
+	    public String author;
+
+	    public Book(String title, int id, String author) {
+		super(title, id);
+		this.author = author;
+	    }
+
+	    @Override
+	    public String toString() {
+		return super.toString() + " ,Author: " + author + '}';
+	    }
+	}
+
+
+	package main;
+
+	public class Item {
+	    private String title;
+	    private int id;
+	    private boolean borrowed = false;
+
+	    public Item(String title, int id) {
+		this.title = title;
+		this.id = id;
+	    }
+
+
+	    public boolean borrow() {
+		borrowed = true;
+		return borrowed;
+	    }
+
+	    public void giveBack() {
+		borrowed = false;
+
+	    }
+
+	    public String getTitle() {
+		return title;
+	    }
+
+	    public void setTitle(String title) {
+		this.title = title;
+	    }
+
+	    public int getId() {
+		return id;
+	    }
+
+	    public void setId(int id) {
+		this.id = id;
+	    }
+
+	    @Override
+	    public String toString() {
+		return "Item{" +
+		        "title='" + title + '\'' +
+		        ", id=" + id +
+		        ", borrowed=" + borrowed
+		        ;
+	    }
+	}
+
+
+	package main;
+
+	public class Main {
+	    public static void main(String[] args) {
+
+		Item[] items = new Item[4];
+
+		items[0] = new Book("WorldWar", 201, "Ameer");
+		items[1] = new Book("Deep Blue Sea", 21, "Ahmed");
+		items[2] = new DVD("Wonder Island", 344, 56.33);
+		items[3] = new DVD("My School", 311, 25.11);
+
+		items[0].borrow();
+
+		for (int i = 0; i < items.length; i++) {
+		    System.out.println(items[i]);
+		}
+	    }
+	}
+
+	output:
+	Item{title='WorldWar', id=201, borrowed=true ,Author: Ameer}
+	Item{title='Deep Blue Sea', id=21, borrowed=false ,Author: Ahmed}
+	Item{title='Wonder Island', id=344, borrowed=false ,Duration: 56.33}
+	Item{title='My School', id=311, borrowed=false ,Duration: 25.11}
+------------------------------------------------------------------------------
+Q70.	package main;
+
+	public class Teacher extends Person {
+	    private String subject;
+	    private double salary;
+
+
+	    public Teacher(String name, int age, String subject, double salary) {
+		super(name, age);
+		this.subject = subject;
+		setSalary(salary);
+	    }
+
+	    public String getSubject() {
+		return subject;
+	    }
+
+	    public void setSubject(String subject) {
+		this.subject = subject;
+	    }
+
+	    public double getSalary() {
+		return salary;
+	    }
+
+	    public void setSalary(double salary) {
+		if (salary > 0) {
+		    this.salary = salary;
+		} else {
+		    System.out.println("Salary must be greater than 0");
+		}
+
+	    }
+
+	    @Override
+	    public String toString() {
+		return super.toString() + " ,Subject: " + subject + " ,Salary: " + salary + '}';
+	    }
+	}
+	****************************
+	package main;
+
+	public class Student extends Person {
+	    private int studentId;
+	    private double gpa;
+
+
+	    public Student(String name, int age, int studentId, double gpa) {
+		super(name, age);
+		this.studentId = studentId;
+		setGpa(gpa);
+	    }
+
+	    public Student(Student copyStudent) {
+		this(copyStudent.getName(), copyStudent.getAge(), copyStudent.getStudentId(), copyStudent.getGpa());
+	    }
+
+
+	    public int getStudentId() {
+		return studentId;
+	    }
+
+	    public void setStudentId(int studentId) {
+		this.studentId = studentId;
+	    }
+
+	    public double getGpa() {
+		return gpa;
+	    }
+
+	    public void setGpa(double gpa) {
+		if (gpa >= 0 && gpa <= 4) {
+		    this.gpa = gpa;
+		} else {
+		    System.out.println("Error, gpa must be between 0 - 4");
+		}
+
+	    }
+
+	    @Override
+	    public String toString() {
+		return super.toString() + " ,Student ID: " + studentId + " ,GPA: " + gpa + '}';
+	    }
+	}
+	*************************************
+	package main;
+
+	public class Person {
+	    private String name;
+	    private int age;
+
+	    public Person(String name, int age) {
+		this.name = name;
+		setAge(age);
+	    }
+
+	    public String getName() {
+		return name;
+	    }
+
+	    public void setName(String name) {
+		this.name = name;
+	    }
+
+	    public int getAge() {
+		return age;
+	    }
+
+	    public void setAge(int age) {
+		if (age > 0) {
+		    this.age = age;
+		} else {
+		    System.out.println("Invalid age");
+		}
+
+	    }
+
+	    @Override
+	    public String toString() {
+		return "Person{" +
+		        "name='" + name + '\'' +
+		        ", age=" + age;
+	    }
+	}
+	*********************************************
+	package main;
+
+	public class Main {
+	    public static void main(String[] args) {
+		Student student = new Student("Amir MOhamed", 23, 1078, 3.4);
+		Teacher teacher = new Teacher("Ahmed", 52, "Math", 4500);
+		Student newStudent = new Student(student);
+
+		System.out.println(student.toString());
+		System.out.println(teacher.toString());
+		System.out.println(newStudent.toString());
+
+	    }
+	}
+	*****************************************
+	output:
+	Person{name='Amir MOhamed', age=23 ,Student ID: 1078 ,GPA: 3.4}
+	Person{name='Ahmed', age=52 ,Subject: Math ,Salary: 4500.0}
+	Person{name='Amir MOhamed', age=23 ,Student ID: 1078 ,GPA: 3.4}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
